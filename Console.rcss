@@ -1,0 +1,374 @@
+@spritesheet checkbox_sprites {
+    src: interface/checkbox.rttex;
+    resolution: 1x;
+    checkbox_off_icon: 0px 0px 32px 32px;
+    checkbox_on_icon: 32px 0px 32px 32px;
+}
+
+.chat_region {
+    position: absolute;
+    left: 5vw;
+    top: -56dp;
+    padding: 0dp;
+    z-index: 10;
+  
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0dp;
+
+    width: 90vw;
+    height: 180dp;
+
+    min-width: 90vw;
+    max-width: 90vw;
+    min-height: 31dp;
+    max-height: 740dp;
+}
+
+.top-panel {
+
+}
+
+    #filter {
+        display: flex;
+        flex-direction: row;
+        gap: 0dp;
+        position: absolute;
+        right: 0dp;
+        top: 55dp;
+        transform: scaleY(-1);
+    }
+
+    #move_handle {
+        min-width: 27dp;
+        min-height: 27dp;
+        max-width: 27dp;
+        max-height: 27dp;
+        align-self: center;
+        position: relative;
+        background-color: rgba(39,125,159,170);
+        top:-3dp;
+        left: 0dp;
+        decorator: image(interface/large/gui_chat_move_handle.rttex);
+    }
+.hide #chat_window {
+    display: none;
+}
+
+.full-hide #chat_window {
+    display: none;
+}
+
+#filter input[type="radio"] {
+    display: none; /* Hide default radio circles */
+}
+
+.filter_name {
+    position: relative;
+    padding: 4dp;
+    top: -2dp;
+    font-size: 25dp;
+	font-effect: shadow(1dp 1dp #000);
+    transform: scaleY(-1);
+}
+
+.filter_all_clr {
+	background-color: rgba(135, 184, 204, 128)
+}
+.filter_world_clr {
+	background-color: rgba(254, 186, 70, 128)
+}
+.filter_private_clr {
+	background-color: rgba(75,255,255, 128)
+}
+.filter_system_clr {
+	background-color: rgba(166,166,166, 128)
+}
+.filter_custom_clr {
+	background-color: rgba(210, 154, 212, 128)
+}
+
+.filter_all     { decorator: image(interface/large/gui_chat_all.rttex); transform: scaleY(-1);}
+.filter_world   { decorator: image(interface/large/gui_chat_world.rttex); transform: scaleY(-1);}
+.filter_private { decorator: image(interface/large/gui_chat_private.rttex); transform: scaleY(-1);}
+.filter_system  { decorator: image(interface/large/gui_chat_system.rttex); transform: scaleY(-1);}
+.filter_custom  { decorator: image(interface/large/gui_chat_custom.rttex); transform: scaleY(-1);}
+
+#filter label.filter_btn {
+    display: block;
+    opacity: 0.85;
+    sound-on-click: true;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4dp;
+
+    border-radius: 6dp 6dp 0dp 0dp;
+    border: 1dp rgb(136,184,203);
+}
+
+/* The inner icon node: fixed box; the decorator paints the icon */
+#filter .icon {
+    width: 32dp;   /* scale as needed */
+    height: 32dp;
+    display: block;
+}
+
+
+
+/* Radio checked => brighten */
+#filter input[type="radio"]:checked + label {
+    opacity: 1.0;
+}
+
+.debug_bg {
+    background-color: rgba(255, 0, 0, 64);
+}
+
+.chat_settings {
+    background-color: rgba(210, 154, 212, 128);
+    padding: 4dp;
+    border-radius: 6dp 6dp 0dp 0dp;
+    border: 1dp rgb(136,184,203);
+}
+
+.chat_settings:active {
+		filter: brightness(0.85);
+		transform: scale(0.95);
+	}
+
+
+    #chat_image {
+        width: 32dp;
+        height: 32dp;
+        decorator: image(interface/large/chat_settings.rttex);
+        align-self: center;
+        position: relative;
+        transform: scaleY(-1);
+    }
+
+.crazy_jim_panel {
+    display: flex;
+    flex-direction: row;
+    gap: 4dp;
+    align-items: flex-start;
+    width: 100%;
+}
+
+    #image {
+        min-width: 48dp;
+        width: 48dp;
+        height: 48dp;
+        decorator: image(interface/tutorial/tut_npc.rttex);
+    }
+
+    #text {
+    }
+
+
+.input-panel {
+    decorator: tiled-box( window_border_sprite_tl, window_border_sprite_t, window_border_sprite_tr, window_border_sprite_cl, window_border_sprite_c, window_border_sprite_cr, window_border_sprite_bl, window_border_sprite_b, window_border_sprite_br );
+    image-color: rgba(135, 184, 204, 255);
+    width: 100%;
+    height: 40dp;
+    padding: 0dp 10dp 0dp 5dp;
+    display: flex;
+    flex-direction: row;
+	position: absolute;
+	bottom:-30dp;
+    filter: drop-shadow(4dp 4dp 8dp rgba(0,0,0,128));
+}
+
+    #input-content {
+        padding: 0dp;
+        display: flex;
+        flex-direction: row;
+        position: relative;
+        background-color: rgba(39,125,159,130);
+        margin: 5dp 0dp 9dp 0dp;
+    }
+
+    #input-text {
+	    display: block;
+	    vertical-align: middle;
+        border-radius: 0dp;
+        font-size: 25dp;
+        font-weight: bold;
+        line-height: 23dp;
+	    width: 100%;
+	    color: #fff;
+        padding: 0dp 10dp 2dp 10dp;
+        font-size: 25dp;
+    }
+
+    #input-info {
+        display: block;
+	    vertical-align: middle;
+        text-align: center;
+        line-height: 18dp;
+        background-color: rgba(135, 184, 204, 164);
+        min-width: 60dp;
+        margin-top: -15dp;
+        margin-bottom: 21dp;
+        margin-right: 0dp;
+        font-size: 0.75rem;
+        border-radius: 10dp;
+        top: 18dp;
+        position: relative;
+    }
+	
+.message-hint-panel {
+    width: 100%;
+    padding: 0dp;
+    display: block;
+    position: absolute;
+    top: -50dp;
+    left: 14dp;
+    z-index: 20;
+	font-size: 0.75rem;
+	color: rgba(255,255,255,170);
+	pointer-events: none; /* <- click-through */
+}
+
+.preview-panel {
+    decorator: tiled-box( window_border_sprite_tl, window_border_sprite_t, window_border_sprite_tr, window_border_sprite_cl, window_border_sprite_c, window_border_sprite_cr, window_border_sprite_bl, window_border_sprite_b, window_border_sprite_br );
+    width: 100%;
+    height: 40dp;
+    padding: 0dp;
+    display: flex;
+    flex-direction: row;
+    background-color: rgba(39,125,159,255);
+    border-radius: 20dp;
+    margin-bottom: 50dp;
+    margin-top: -3dp;
+
+    position: absolute;
+    top: 60dp;
+    left: 8dp;
+    z-index: 20;
+}
+
+    #preview-content {
+        padding: 0dp;
+        position: relative;
+    }
+
+    #preview-text {
+	    display: block;
+	    vertical-align: middle;
+        border-radius: 0dp;
+        font-size: 24dp;
+        font-weight: normal;
+        line-height: 28dp;
+	    width: 100%;
+	    color: #fff;
+        font-size: 24dp;
+        padding: 3dp;
+        margin-left: 5dp;
+    }
+
+.log-panel {
+     decorator: tiled-box( window_border_sprite_tl, window_border_sprite_t, window_border_sprite_tr, window_border_sprite_cl, window_border_sprite_c, window_border_sprite_cr, window_border_sprite_bl, window_border_sprite_b, window_border_sprite_br );
+     image-color: rgba(135, 184, 204, 255);
+     height: 100%;
+     width: 100%;
+     padding: 56dp 10dp 10dp 5dp;
+     filter: drop-shadow(4dp 4dp 8dp rgba(0,0,0,128));
+}
+
+    #log-content {
+        background-color: rgba(39,125,159,170);
+
+        width: 100%;
+        height: 100%;
+
+        overflow-y: scroll;
+        font-size: 23dp;
+        padding-left: 2dp;
+        transform: scaleY(-1);
+        font-weight: light;
+    }
+
+    #log-content > div {
+        transform: scaleY(-1);
+    }
+
+.resize_handle {
+    align-self: center;
+    width: 86dp;
+    height: 47dp;
+    decorator: image(interface/handle_big.rttex);
+    transform: scaleY(-1);
+    padding: 0dp;
+}
+
+/* Bottom-right corner */
+.handle_br {
+    cursor: se-resize;
+}
+
+/* Bottom-left corner */
+.handle_bl {
+    cursor: sw-resize;
+    position: absolute;
+    bottom: -72dp;
+    left: 42.55vw;
+}
+
+.popup {
+  position: absolute;
+  top: 102dp;
+  right: 0dp;
+  width: 280dp;
+  background-color: rgba(60,137,166, 204);
+  border-radius: 4pt;
+  border: 2dp rgb(136,184,203);
+  padding: 0dp;
+  z-index: 100;
+  font-size: 20dp;
+  font-size: 0.75rem;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    gap:5dp;
+    padding: 10dp;
+}
+.checkbox-group .label {
+    padding-left: 0dp;
+    vertical-align: middle;
+    text-align: left;
+}
+
+
+/* Each row aligns checkbox and label left in a line */
+.checkbox-row {
+  display: flex;
+  align-items: center;   /* vertically centers checkbox + text */
+  gap: 8dp;              /* space between checkbox and label */
+  sound-on-click: true;
+}
+
+.checkbox {
+    height: 16dp;
+    width: 16dp;
+    display: inline-block;
+    padding: 5dp;
+    text-align: center;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+    sound-on-click: true;
+    decorator: image(checkbox_off_icon);
+    sound-on-click: true;
+}
+    .checkbox:checked {
+        decorator: image(checkbox_on_icon);
+    }
+
+.chat_padding {
+    padding: -100dp;
+}
