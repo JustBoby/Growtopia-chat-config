@@ -102,17 +102,25 @@
 
 			<!-- Log Panel -->
 			<div class="log-panel" id="log-top">
-				<div class="show-scrollbar wondow-content-full wondow-content-horizontal" id="log-content">
-					<div data-for="Line : ConsoleModel.ShowLogLines">
-						<div class="chat_padding">
-							<div id="text-line" data-rml="ToRMLText(ConsoleLogText(Line))" data-class-hidden="ConsoleLogDisplayType(Line) != 0"/>
-							<div class="crazy_jim_panel" data-class-hidden="ConsoleLogDisplayType(Line) != 1">
-								<div id="image" />
-								<div id="text" data-rml="ToRMLText(ConsoleLogText(Line))" />
-							</div>
+				<tableview
+					id="log-content"
+					class="show-scrollbar wondow-content-full wondow-content-horizontal"
+					datasource="ConsoleModel.ConsoleLogLines"
+					def-row-height="22">
+
+					<row-template>
+						<div class="chat_padding"
+							data-class-crazy_jim="ConsoleLogDisplayType(row) == 1">
+
+							<div class="jim-image"></div>
+
+							<div class="text-line"
+								data-rml="ToRMLText(ConsoleLogText(row))"></div>
+
 						</div>
-					</div>
-				</div>
+					</row-template>
+
+				</tableview>
 			</div>
 
 			<!-- Resize Handle -->

@@ -22,35 +22,38 @@
     min-width: 90vw;
     max-width: 90vw;
     min-height: 31dp;
-    max-height: 740dp;
+    max-height: 825dp;
+    overflow: visible;
 }
 
 .top-panel {
 
 }
 
-    #filter {
-        display: flex;
-        flex-direction: row;
-        gap: 0dp;
-        position: absolute;
-        right: 0dp;
-        top: 55dp;
-        transform: scaleY(-1);
-    }
+#filter {
+    display: flex;
+    flex-direction: row;
+    gap: 0dp;
+    position: absolute;
+    right: 0dp;
+    top: 55dp;
+    transform: scaleY(-1);
+    z-index: 100;
+}
 
-    #move_handle {
-        min-width: 27dp;
-        min-height: 27dp;
-        max-width: 27dp;
-        max-height: 27dp;
-        align-self: center;
-        position: relative;
-        background-color: rgba(39,125,159,170);
-        top:-3dp;
-        left: 0dp;
-        decorator: image(interface/large/gui_chat_move_handle.rttex);
-    }
+#move_handle {
+    min-width: 27dp;
+    min-height: 27dp;
+    max-width: 27dp;
+    max-height: 27dp;
+    align-self: center;
+    position: relative;
+    background-color: rgba(39,125,159,170);
+    top:-3dp;
+    left: 0dp;
+    decorator: image(interface/large/gui_chat_move_handle.rttex);
+}
+
 .hide #chat_window {
     display: none;
 }
@@ -268,12 +271,13 @@
     }
 
 .log-panel {
-     decorator: tiled-box( window_border_sprite_tl, window_border_sprite_t, window_border_sprite_tr, window_border_sprite_cl, window_border_sprite_c, window_border_sprite_cr, window_border_sprite_bl, window_border_sprite_b, window_border_sprite_br );
-     image-color: rgba(135, 184, 204, 255);
-     height: 100%;
-     width: 100%;
-     padding: 56dp 10dp 10dp 5dp;
-     filter: drop-shadow(4dp 4dp 8dp rgba(0,0,0,128));
+    decorator: tiled-box( window_border_sprite_tl, window_border_sprite_t, window_border_sprite_tr, window_border_sprite_cl, window_border_sprite_c, window_border_sprite_cr, window_border_sprite_bl, window_border_sprite_b, window_border_sprite_br );
+    image-color: rgba(135, 184, 204, 255);
+    height: 100%;
+    width: 100%;
+    padding: 56dp 10dp 10dp 5dp;
+    filter: drop-shadow(4dp 4dp 8dp rgba(0,0,0,128));
+    overflow: visible;
 }
 
     #log-content {
@@ -370,5 +374,31 @@
     }
 
 .chat_padding {
-    padding: -100dp;
+    padding: 0dp;
+    background-color: transparent;
+    transform: scaleY(-1);
+}
+
+.chat_padding.crazy_jim {
+    display: flex;
+    flex-direction: row;
+    gap: 4dp;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.jim-image {
+    display: none;
+    min-width: 48dp;
+    width: 48dp;
+    height: 48dp;
+    decorator: image(interface/tutorial/tut_npc.rttex);
+}
+
+.chat_padding.crazy_jim .jim-image {
+    display: block;
+}
+
+.text-line {
+    padding: 2dp;
 }
